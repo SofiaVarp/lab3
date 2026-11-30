@@ -15,7 +15,6 @@ public abstract class PackagedProductParent {
         return packaging;
     }
 
-    public abstract String getName();
     public abstract double getNetWeight();
 
     public double getGrossWeight(){
