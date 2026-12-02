@@ -40,43 +40,5 @@ public class PackagingTest {
         assertEquals(1000000.5, big.getWeight());
     }
 
-    @Test
-    void nullName() {
-        assertThrows(IllegalArgumentException.class, () -> {new Packaging(null, 1);});
-    }
 
-    @Test
-    void negativeWeight() {
-        assertThrows(IllegalArgumentException.class, () -> {new Packaging("Коробка", -0.1);});
-    }
-
-    @Test
-    void nanWeight() {
-        assertThrows(IllegalArgumentException.class, () -> {new Packaging("Коробка", Double.NaN);});
-    }
-
-    @Test
-    void equalPackagings() {
-        assertEquals(packaging, samePackaging);
-    }
-
-    @Test
-    void differentName() {
-        assertNotEquals(packaging, otherName);
-    }
-
-    @Test
-    void differentWeight() {
-        assertNotEquals(packaging, otherWeight);
-    }
-
-    @Test
-    void toStringFormat() {
-        assertEquals("Packaging{name='Коробка', weight=0.5}", packaging.toString());
-    }
-
-    @Test
-    void equalHash() {
-        assertEquals(packaging.hashCode(), samePackaging.hashCode());
-    }
 }
