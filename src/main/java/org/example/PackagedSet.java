@@ -35,6 +35,7 @@ public class PackagedSet extends PackagedProductParent {
         return items[i];
     }
 
+    @Override
     public String getName() {
         return getPackaging().getName();
     }

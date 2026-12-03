@@ -24,7 +24,7 @@ public class PackagedPieceProduct extends PackagedProductParent{
     public int getCount() {
         return count;
     }
-
+    @Override
     public String getName(){
         return product.getTitle();
     }

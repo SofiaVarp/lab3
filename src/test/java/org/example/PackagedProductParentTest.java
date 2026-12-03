@@ -14,6 +14,10 @@ public class PackagedProductParentTest {
         public double getNetWeight() {
             return netWeight;
         }
+        @Override
+        public String getName() {
+            return "Тест";
+        }
     }
 
     private Packaging packaging;
@@ -81,4 +85,10 @@ public class PackagedProductParentTest {
     void toStringFormat() {
         assertEquals("PackagedProductParent{packaging=Packaging{name='Коробка', weight=0.5}}", item.toString());
     }
+
+    @Test
+    void getNameComesFromSubclass() {
+        assertEquals("Тест", item.getName());
+    }
+
 }

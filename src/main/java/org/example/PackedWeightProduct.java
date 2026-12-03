@@ -24,7 +24,7 @@ public class PackedWeightProduct extends PackagedProductParent {
     public double getWeight() {
         return weight;
     }
-
+    @Override
     public String getName(){
         return product.getTitle();
     }
