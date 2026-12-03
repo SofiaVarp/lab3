@@ -26,6 +26,14 @@ public class Batch {
         return items;
     }
 
+    public int getItemsCount() {
+        return items.length;
+    }
+
+    public PackagedProductParent getItem(int i) {
+        return items[i];
+    }
+
     public String getDescription() {
         return description;
     }
