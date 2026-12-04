@@ -48,4 +48,14 @@ public class WeightProductTest {
         assertEquals(product.hashCode(), sameProduct.hashCode());
     }
 
+    @Test
+    void differentDescription() {
+        assertNotEquals(product, otherDescription);
+    }
+
+    @Test
+    void differentPieceMass() {
+        assertNotEquals(product, otherTitle);
+    }
+
 }
