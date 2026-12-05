@@ -4,9 +4,9 @@ import java.util.Objects;
 
 public class Batch {
     private final String description;
-    private final PackagedProductParent[] items;
+    private final PackagedProduct[] items;
 
-    public Batch(String description, PackagedProductParent... items) {
+    public Batch(String description, PackagedProduct... items) {
         if (description == null) {
             throw new IllegalArgumentException("Описание партии не может быть null");
         }
@@ -22,15 +22,15 @@ public class Batch {
         this.items = items.clone();
     }
 
-    public PackagedProductParent[] getItems() {
-        return items;
+    public PackagedProduct[] getItems() {
+        return items.clone();
     }
 
     public int getItemsCount() {
         return items.length;
     }
 
-    public PackagedProductParent getItem(int i) {
+    public PackagedProduct getItem(int i) {
         return items[i];
     }
 
@@ -40,7 +40,7 @@ public class Batch {
 
     public double getTotalWeight() {
         double sum = 0;
-        for (PackagedProductParent item : items) {
+        for (PackagedProduct item : items) {
             sum += item.getGrossWeight();
         }
         return sum;

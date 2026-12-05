@@ -65,7 +65,7 @@ class PackagedSetTest {
 
     @Test
     void nullItems() {
-        PackagedProductParent[] items = null;
+        PackagedProduct[] items = null;
 
         assertThrows(IllegalArgumentException.class,
                 () -> new PackagedSet(box, items));

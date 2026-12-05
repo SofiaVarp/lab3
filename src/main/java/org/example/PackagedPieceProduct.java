@@ -1,57 +1,68 @@
 package org.example;
 import java.util.Objects;
 
-public class PackagedPieceProduct extends PackagedProductParent{
-    private final PieceProduct product;
+public class PackagedPieceProduct extends PieceProduct implements PackagedProduct {
+    private final Packaging packaging;
     private final int count;
 
     public PackagedPieceProduct(PieceProduct product, int count, Packaging packaging) {
-        super(packaging);
-        if (product == null) {
-            throw new IllegalArgumentException("Товар не может быть null");
+        super(checked(product).getTitle(), product.getDescription(), product.getPieceMass());
+        if (packaging == null) {
+            throw new IllegalArgumentException("Упаковка не может быть null");
         }
         if (count < 0) {
             throw new IllegalArgumentException("Количество штук не может быть отрицательным: " + count);
         }
-        this.product = product;
+        this.packaging = packaging;
         this.count = count;
     }
 
-    public PieceProduct getProduct() {
+    private static PieceProduct checked(PieceProduct product) {
+        if (product == null) {
+            throw new IllegalArgumentException("Товар не может быть null");
+        }
         return product;
     }
 
     public int getCount() {
         return count;
     }
+
     @Override
-    public String getName(){
-        return product.getTitle();
+    public Packaging getPackaging() {
+        return packaging;
+    }
+
+    @Override
+    public String getName() {
+        return getTitle();
     }
 
     @Override
     public double getNetWeight() {
-        return count * product.getPieceMass();
+        return count * getPieceMass();
     }
 
     @Override
     public boolean equals(Object o) {
-        if (o == null || getClass() != o.getClass()) return false;
         if (!super.equals(o)) return false;
         PackagedPieceProduct that = (PackagedPieceProduct) o;
-        return count == that.count && Objects.equals(product, that.product);
+        return count == that.count && Objects.equals(packaging, that.packaging);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(super.hashCode(), product, count);
+        return Objects.hash(super.hashCode(), count, packaging);
     }
 
     @Override
     public String toString() {
         return "PackagedPieceProduct{" +
-                "product=" + product +
+                "title='" + getTitle() + '\'' +
+                ", description='" + getDescription() + '\'' +
+                ", pieceMass=" + getPieceMass() +
                 ", count=" + count +
+                ", packaging=" + packaging +
                 '}';
     }
 }

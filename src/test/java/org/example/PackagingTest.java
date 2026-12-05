@@ -5,15 +5,9 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class PackagingTest {
     private Packaging packaging;
-    private Packaging samePackaging;
-    private Packaging otherName;
-    private Packaging otherWeight;
     @BeforeEach
     void setUp() {
         packaging = new Packaging("Коробка", 0.5);
-        samePackaging = new Packaging("Коробка", 0.5);
-        otherName = new Packaging("Пакет", 0.5);
-        otherWeight = new Packaging("Коробка", 0.6);
     }
 
     @Test
@@ -39,6 +33,5 @@ public class PackagingTest {
         Packaging big = new Packaging("Коробка большая", 1000000.5);
         assertEquals(1000000.5, big.getWeight());
     }
-
 
 }

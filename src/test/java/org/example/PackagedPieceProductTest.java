@@ -25,7 +25,6 @@ public class PackagedPieceProductTest {
 
     @Test
     void makePackedPieceProduct() {
-        assertEquals(apple, packed.getProduct());
         assertEquals(10, packed.getCount());
         assertEquals(box, packed.getPackaging());
     }
@@ -92,6 +91,6 @@ public class PackagedPieceProductTest {
 
     @Test
     void toStringFormat() {
-        assertEquals("PackagedPieceProduct{product=PieceProduct{pieceMass=0.2}, count=10}", packed.toString());
+        assertEquals("PackagedPieceProduct{title='Яблоко', description='Красное', pieceMass=0.2, " + "count=10, packaging=Packaging{name='Ящик', weight=0.5}}", packed.toString());
     }
 }

@@ -3,26 +3,30 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
-public class PackagedProductParentTest {
-    private static class TestItem extends PackagedProductParent {
+public class PackagedProductTest {
+    private static class TestItem implements PackagedProduct {
+        private final Packaging packaging;
         private final double netWeight;
         TestItem(Packaging packaging, double netWeight) {
-            super(packaging);
+            this.packaging = packaging;
             this.netWeight = netWeight;
         }
         @Override
-        public double getNetWeight() {
-            return netWeight;
+        public Packaging getPackaging() {
+            return packaging;
         }
         @Override
         public String getName() {
             return "Тест";
         }
+        @Override
+        public double getNetWeight() {
+            return netWeight;
+        }
     }
 
     private Packaging packaging;
     private TestItem item;
-    private TestItem sameItem;
     private TestItem otherPackagingName;
     private TestItem otherPackagingWeight;
 
@@ -30,7 +34,6 @@ public class PackagedProductParentTest {
     void setUp() {
         packaging = new Packaging("Коробка", 0.5);
         item = new TestItem(packaging, 2.0);
-        sameItem = new TestItem(new Packaging("Коробка", 0.5), 2.0);
         otherPackagingName = new TestItem(new Packaging("Пакет", 0.5), 2.0);
         otherPackagingWeight = new TestItem(new Packaging("Коробка", 0.6), 2.0);
     }
@@ -38,11 +41,6 @@ public class PackagedProductParentTest {
     @Test
     void getPackaging() {
         assertEquals(packaging, item.getPackaging());
-    }
-
-    @Test
-    void nullPackaging() {
-        assertThrows(IllegalArgumentException.class, () -> new TestItem(null, 1));
     }
 
     @Test
@@ -62,11 +60,6 @@ public class PackagedProductParentTest {
     }
 
     @Test
-    void equalItems() {
-        assertEquals(item, sameItem);
-    }
-
-    @Test
     void differentPackagingName() {
         assertNotEquals(item, otherPackagingName);
     }
@@ -79,11 +72,6 @@ public class PackagedProductParentTest {
     @Test
     void hashCodeIsStable() {
         assertEquals(item.hashCode(), item.hashCode());
-    }
-
-    @Test
-    void toStringFormat() {
-        assertEquals("PackagedProductParent{packaging=Packaging{name='Коробка', weight=0.5}}", item.toString());
     }
 
     @Test

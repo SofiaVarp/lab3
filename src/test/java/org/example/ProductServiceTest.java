@@ -4,17 +4,17 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class ProductServiceTest {
-    private PackedWeightProduct sugar;
-    private PackedWeightProduct salt;
+    private PackagedWeightProduct sugar;
+    private PackagedWeightProduct salt;
     private PackagedPieceProduct apples;
     private PackagedSet gift;
     private PackagedSet grocery;
     private PackagedSet bigBox;
 
     @BeforeEach
-    void setUp(){
-        sugar = new PackedWeightProduct(new Packaging("Коробка", 0.5), new WeightProduct("Сахар", "Белый песок"),2.5 );
-        salt = new PackedWeightProduct(new Packaging("Пакет", 0.1), new WeightProduct("Соль", "Крупная"), 1.0);
+    void setUp() {
+        sugar = new PackagedWeightProduct(new WeightProduct("Сахар", "Белый песок"), 2.5, new Packaging("Коробка", 0.5));
+        salt = new PackagedWeightProduct(new WeightProduct("Соль", "Крупная"), 1.0, new Packaging("Пакет", 0.1));
         apples = new PackagedPieceProduct(new PieceProduct("Яблоко", "Красное", 0.2), 10, new Packaging("Ящик", 1));
         gift = new PackagedSet(new Packaging("Подарок", 0.3), sugar, apples);
         grocery = new PackagedSet(new Packaging("Бакалея", 0.2), sugar, salt);

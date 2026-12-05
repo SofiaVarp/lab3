@@ -26,7 +26,7 @@ public class BatchTest {
     @Test
     void createBatch() {
         assertEquals("Фрукты", batch.getDescription());
-        assertArrayEquals(new PackagedProductParent[]{packedApple, packedApples}, batch.getItems());
+        assertArrayEquals(new PackagedProduct[]{packedApple, packedApples}, batch.getItems());
     }
 
     @Test

@@ -17,7 +17,7 @@ public class ProductService {
         return count;
     }
 
-    private static boolean containsMatch(PackagedProductParent item, Filter filter) {
+    private static boolean containsMatch(PackagedProduct item, Filter filter) {
         if (filter.apply(item.getName())) {
             return true;
         }
@@ -47,8 +47,8 @@ public class ProductService {
         return count;
     }
 
-    private static boolean isWeighted(PackagedProductParent item) {
-        if (item instanceof PackedWeightProduct) {
+    private static boolean isWeighted(PackagedProduct item) {
+        if (item instanceof PackagedWeightProduct) {
             return true;
         }
         if (item instanceof PackagedSet set) {
