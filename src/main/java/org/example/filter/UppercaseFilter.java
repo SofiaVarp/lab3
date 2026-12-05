@@ -1,4 +1,4 @@
-package org.example;
+package org.example.filter;
 
 public class UppercaseFilter implements Filter {
     @Override

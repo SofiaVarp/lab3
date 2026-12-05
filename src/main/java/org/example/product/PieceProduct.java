@@ -1,7 +1,8 @@
-package org.example;
+package org.example.product;
+
 import java.util.Objects;
 
-public class PieceProduct extends Product{
+public class PieceProduct extends Product {
     private double pieceMass;
     public PieceProduct(String name, String description, double pieceMass){
         super(name, description);

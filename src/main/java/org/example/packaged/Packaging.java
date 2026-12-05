@@ -1,4 +1,4 @@
-package org.example;
+package org.example.packaged;
 
 import java.util.Objects;
 

@@ -1,4 +1,4 @@
-package org.example;
+package org.example.product;
 
 public class WeightProduct extends Product {
     public WeightProduct(String title, String description) {

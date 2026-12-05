@@ -1,4 +1,8 @@
-package org.example;
+package org.example.service;
+import org.example.filter.BeginStringFilter;
+import org.example.packaged.*;
+import org.example.product.PieceProduct;
+import org.example.product.WeightProduct;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;

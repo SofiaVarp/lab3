@@ -1,4 +1,10 @@
-package org.example;
+package org.example.service;
+
+import org.example.filter.Filter;
+import org.example.packaged.Batch;
+import org.example.packaged.PackagedProduct;
+import org.example.packaged.PackagedSet;
+import org.example.packaged.PackagedWeightProduct;
 
 public class ProductService {
     public static int countByFilter(Batch batch, Filter filter){

@@ -1,8 +1,9 @@
-package org.example;
+package org.example.filter;
 
-public class BeginStringFilter implements Filter {
+public class EndStringFilter implements Filter {
     private final String pattern;
-    public BeginStringFilter(String pattern) {
+
+    public EndStringFilter(String pattern) {
         if (pattern == null) {
             throw new IllegalArgumentException("Образец не может быть null");
         }
@@ -18,6 +19,6 @@ public class BeginStringFilter implements Filter {
         if (str == null) {
             return false;
         }
-        return str.startsWith(pattern);
+        return str.endsWith(pattern);
     }
 }

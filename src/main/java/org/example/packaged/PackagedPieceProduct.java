@@ -1,4 +1,6 @@
-package org.example;
+package org.example.packaged;
+import org.example.product.PieceProduct;
+
 import java.util.Objects;
 
 public class PackagedPieceProduct extends PieceProduct implements PackagedProduct {

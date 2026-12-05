@@ -1,5 +1,6 @@
-package org.example;
+package org.example.packaged;
 
+import org.example.product.PieceProduct;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
